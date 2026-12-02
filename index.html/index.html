@@ -1,0 +1,333 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blooparo Studio</title>
+<style>
+:root {
+  --bg:#101116;
+  --panel:#191a22;
+  --panel2:#20212b;
+  --text:#f4f4f7;
+  --muted:#9294a3;
+  --accent:#a78bfa;
+  --border:#2c2d39;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,Arial,sans-serif;
+}
+.app {display:flex;min-height:100vh}
+.sidebar {
+  width:235px;
+  background:#15161d;
+  border-right:1px solid var(--border);
+  padding:26px 17px;
+  flex-shrink:0;
+}
+.logo {font-size:21px;font-weight:800;margin-bottom:38px}
+.logo span {color:var(--accent)}
+.section-label {
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:1.5px;
+  margin:25px 10px 12px;
+}
+.nav {
+  display:block;
+  width:100%;
+  text-align:left;
+  padding:12px;
+  margin:4px 0;
+  border:0;
+  border-radius:9px;
+  color:#b5b6c2;
+  background:transparent;
+  cursor:pointer;
+  font-size:13px;
+}
+.nav:hover,.nav.active {
+  background:#292535;
+  color:white;
+}
+.main {flex:1;min-width:0;padding:35px 4%}
+.top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  margin-bottom:35px;
+}
+h1 {font-size:27px;margin:0 0 8px}
+.subtitle {color:var(--muted);font-size:13px}
+button.primary {
+  background:var(--accent);
+  color:#17131f;
+  border:0;
+  border-radius:8px;
+  padding:12px 17px;
+  font-weight:700;
+  cursor:pointer;
+}
+.stats {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:15px;
+  margin-bottom:27px;
+}
+.card {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:19px;
+}
+.stat-name {color:var(--muted);font-size:12px}
+.stat-value {font-size:27px;font-weight:750;margin:13px 0 5px}
+.stat-note {font-size:11px;color:#a78bfa}
+.layout {
+  display:grid;
+  grid-template-columns:1.5fr 1fr;
+  gap:18px;
+}
+.card h2 {font-size:16px;margin:0 0 20px}
+.project {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 0;
+  border-top:1px solid var(--border);
+  gap:10px;
+}
+.project-name {font-size:13px;font-weight:700}
+.project-desc {font-size:11px;color:var(--muted);margin-top:6px}
+.status {
+  font-size:10px;
+  color:#c4b5fd;
+  background:#302842;
+  padding:6px 9px;
+  border-radius:20px;
+  white-space:nowrap;
+}
+.character {
+  display:flex;
+  align-items:center;
+  gap:14px;
+  margin:15px 0;
+}
+.avatar {
+  width:55px;height:55px;
+  border-radius:13px;
+  background:#35303d;
+  display:grid;
+  place-items:center;
+  font-size:32px;
+}
+.character strong {font-size:13px}
+.character p {font-size:11px;color:var(--muted)}
+.activity {
+  margin-top:18px;
+  padding-top:17px;
+  border-top:1px solid var(--border);
+  color:var(--muted);
+  font-size:12px;
+}
+.page {display:none}
+.page.active {display:block}
+.empty {
+  text-align:center;
+  padding:35px 10px;
+  color:var(--muted);
+  font-size:13px;
+}
+input,textarea {
+  width:100%;
+  padding:12px;
+  border-radius:8px;
+  background:#20212b;
+  color:white;
+  border:1px solid var(--border);
+  margin:9px 0 16px;
+}
+label {font-size:12px;color:#c6c6d1}
+@media(max-width:850px) {
+  .sidebar {width:175px}
+  .stats {grid-template-columns:repeat(2,1fr)}
+  .layout {grid-template-columns:1fr}
+}
+@media(max-width:550px) {
+  .sidebar {width:65px;padding:20px 7px}
+  .logo {font-size:0;text-align:center}
+  .logo:first-letter {font-size:22px}
+  .section-label {display:none}
+  .nav {font-size:0;text-align:center;padding:13px 3px}
+  .main {padding:22px 13px}
+  h1 {font-size:22px}
+  .top {align-items:flex-start}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="logo">BLOOPARO<span>.</span></div>
+  <div class="section-label">WORKSPACE</div>
+  <button class="nav active" data-page="dashboard">◈ Dashboard</button>
+  <button class="nav" data-page="projects">▣ Projects</button>
+  <button class="nav" data-page="characters">♟ Characters</button>
+  <div class="section-label">PRODUCTION</div>
+  <button class="nav" data-page="ideas">✧ Idea Generator</button>
+  <button class="nav" data-page="storyboard">▤ Storyboard</button>
+  <button class="nav" data-page="prompts">⌘ Prompt Builder</button>
+  <div class="section-label">MANAGEMENT</div>
+  <button class="nav" data-page="publishing">↗ Publishing Tracker</button>
+</aside>
+
+<main class="main">
+  <div class="top">
+    <div>
+      <h1 id="page-title">Dashboard</h1>
+      <div class="subtitle">Your AI video production workspace.</div>
+    </div>
+    <button class="primary" onclick="newProject()">+ New Project</button>
+  </div>
+
+  <section class="page active" id="dashboard">
+    <div class="stats">
+      <div class="card"><div class="stat-name">TOTAL PROJECTS</div><div class="stat-value" id="total">1</div><div class="stat-note">Your workspace</div></div>
+      <div class="card"><div class="stat-name">IN PRODUCTION</div><div class="stat-value">0</div><div class="stat-note">Active projects</div></div>
+      <div class="card"><div class="stat-name">PUBLISHED</div><div class="stat-value">0</div><div class="stat-note">Videos released</div></div>
+      <div class="card"><div class="stat-name">CHARACTERS</div><div class="stat-value">1</div><div class="stat-note">Main character</div></div>
+    </div>
+    <div class="layout">
+      <div class="card">
+        <h2>Recent Projects</h2>
+        <div id="recent">
+          <div class="project">
+            <div><div class="project-name">The Burger Heist</div><div class="project-desc">Blooparo · YouTube Shorts</div></div>
+            <span class="status">Planning</span>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Character Library</h2>
+        <div class="character">
+          <div class="avatar">🐈</div>
+          <div><strong>Blooparo</strong><p>Orange cat · Main character</p></div>
+        </div>
+        <div class="activity">Your creative universe starts here.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="projects">
+    <div class="card">
+      <h2>All Projects</h2>
+      <div id="all-projects">
+        <div class="project"><div><div class="project-name">The Burger Heist</div><div class="project-desc">YouTube Shorts</div></div><span class="status">Planning</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="characters">
+    <div class="card">
+      <h2>Character Library</h2>
+      <div class="character"><div class="avatar">🐈</div><div><strong>Blooparo</strong><p>Orange cat · Green eyes · Fluffy fur</p></div></div>
+      <div class="activity">Main character · Version 1.0</div>
+    </div>
+  </section>
+
+  <section class="page" id="ideas">
+    <div class="card">
+      <h2>Idea Generator</h2>
+      <label>Video topic or theme</label>
+      <input id="idea-input" placeholder="Example: A cat steals a giant burger">
+      <button class="primary" onclick="generateIdea()">Create idea</button>
+      <div id="idea-result" class="activity">Your ideas will appear here.</div>
+    </div>
+  </section>
+
+  <section class="page" id="storyboard">
+    <div class="card">
+      <h2>Storyboard</h2>
+      <label>Scene 1</label><textarea placeholder="Describe the opening scene..."></textarea>
+      <label>Scene 2</label><textarea placeholder="Describe what happens next..."></textarea>
+      <label>Scene 3</label><textarea placeholder="Describe the ending..."></textarea>
+    </div>
+  </section>
+
+  <section class="page" id="prompts">
+    <div class="card">
+      <h2>Prompt Builder</h2>
+      <label>Character</label>
+      <input value="Blooparo, fluffy orange cat with green eyes">
+      <label>Scene description</label>
+      <textarea id="prompt-scene" placeholder="Describe your video scene..."></textarea>
+      <button class="primary" onclick="buildPrompt()">Build prompt</button>
+      <div id="prompt-result" class="activity">Your prompt will appear here.</div>
+    </div>
+  </section>
+
+  <section class="page" id="publishing">
+    <div class="card">
+      <h2>Publishing Tracker</h2>
+      <div class="empty">No published videos yet.<br>Start creating your first video!</div>
+    </div>
+  </section>
+</main>
+</div>
+
+<script>
+document.querySelectorAll('.nav').forEach(button => {
+  button.addEventListener('click', () => {
+    document.querySelectorAll('.nav').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    button.classList.add('active');
+    document.getElementById(button.dataset.page).classList.add('active');
+    document.getElementById('page-title').textContent = button.textContent.trim().replace(/^[◈▣♟✧▤⌘↗]\s*/, '');
+  });
+});
+
+function newProject() {
+  const name = prompt('Enter your new project name:');
+  if (!name || !name.trim()) return;
+  const item = document.createElement('div');
+  item.className = 'project';
+  const details = document.createElement('div');
+  const title = document.createElement('div');
+  title.className = 'project-name';
+  title.textContent = name.trim();
+  const desc = document.createElement('div');
+  desc.className = 'project-desc';
+  desc.textContent = 'New video project';
+  details.append(title,desc);
+  const status = document.createElement('span');
+  status.className = 'status';
+  status.textContent = 'Planning';
+  item.append(details,status);
+  document.getElementById('all-projects').appendChild(item);
+  document.getElementById('recent').appendChild(item.cloneNode(true));
+  document.getElementById('total').textContent =
+    document.getElementById('all-projects').children.length;
+}
+
+function generateIdea() {
+  const topic = document.getElementById('idea-input').value.trim();
+  document.getElementById('idea-result').textContent = topic
+    ? 'Concept: ' + topic + '. Create a short visual story with a surprising opening, escalating action and a satisfying ending. (AI generation will be added in a future version.)'
+    : 'Please enter a topic first.';
+}
+
+function buildPrompt() {
+  const scene = document.getElementById('prompt-scene').value.trim();
+  document.getElementById('prompt-result').textContent = scene
+    ? 'Blooparo, a fluffy orange cat with green eyes. ' + scene + '. Photorealistic cinematic visuals, natural colors, consistent character appearance, detailed environment.'
+    : 'Please describe your scene first.';
+}
+</script>
+</body>
+</html>
